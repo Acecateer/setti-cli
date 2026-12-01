@@ -35,7 +35,7 @@ SETTI_KEY=setti_gk_...
 setti pull
 ```
 
-Writes both environments' latest published versions into `output` (making its folder), plus which environment each linked universe belongs to, so a live server starts on the right copy. Pass it to `Setti:Start` as `LocalCopy`, and keep it where players can't see it: it holds private keys.
+Writes both environments' latest published versions into `output` (making its folder), plus which environment each linked universe belongs to, so a live server starts on the right copy. Each environment is packed (zstd-compressed, in base64) to keep the module small, and a server unpacks only its own, so the values aren't readable in the file: look them up in Setti. Pass it to `Setti:Start` as `LocalCopy` (packed copies need the SDK at 0.5.0 or later), and keep it where players can't see it: it holds private keys.
 
 | Flag | |
 |---|---|
